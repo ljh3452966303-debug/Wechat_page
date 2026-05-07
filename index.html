@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微信添加助手</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .yes {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .no {
+      background-color: #f44336;
+      color: white;
+    }
+
+    #content {
+      margin-top: 20px;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+    <h1 style="position: absolute; top: 20px; left: 20px; font-size: 24px; color: #333;">
+      这是我第一次做这种类型的网页，可以请你看一看嘛？<br>
+      This is my first time making this type of webpage.Could you please take a look?
+    </h1>
+    
+
+  <div class="card">
+    
+    <h2 id="question">
+      请问你有男朋友吗？<br>
+      Do you have a boyfriend?
+    </h2>
+
+    <div id="buttons">
+      <button class="yes" onclick="hasBoyfriend(true)">
+        有 / Yes
+      </button>
+
+      <button class="no" onclick="hasBoyfriend(false)">
+        没有 / No
+      </button>
+    </div>
+
+    <div id="content"></div>
+
+  </div>
+
+  <script>
+
+    function hasBoyfriend(answer) {
+
+      const question = document.getElementById('question');
+      const buttons = document.getElementById('buttons');
+
+      if (answer) {
+
+        question.innerHTML = `
+          好的，抱歉打扰你啦，祝你生活愉快 😊<br><br>
+          Sorry for bothering you.<br>
+          Wish you a wonderful day 😊
+        `;
+
+        buttons.style.display = 'none';
+
+      } else {
+
+        question.innerHTML = `
+          那我可以加你的微信吗？<br>
+          May I add your WeChat?
+        `;
+
+        buttons.innerHTML = `
+          <button class="yes" onclick="addWechat(true)">
+            可以 / Sure
+          </button>
+
+          <button class="no" onclick="addWechat(false)">
+            不方便 / Sorry
+          </button>
+        `;
+      }
+    }
+
+    function addWechat(answer) {
+
+      const question = document.getElementById('question');
+      const buttons = document.getElementById('buttons');
+
+      if (answer) {
+
+        question.innerHTML = `
+          很高兴认识你 😊<br><br>
+          Nice to meet you 😊<br><br>
+
+          我的微信号 / My WeChat:<br>
+          <b>ljh8985508</b>
+        `;
+
+      } else {
+
+        question.innerHTML = `
+          好的，抱歉打扰你啦 😊<br><br>
+          Sorry for bothering you 😊
+        `;
+      }
+
+      buttons.style.display = 'none';
+    }
+
+  </script>
+
+</body>
+</html>
